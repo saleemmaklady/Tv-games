@@ -238,6 +238,110 @@ button:focus{outline:none}
 #again{position:absolute;z-index:9;display:none;left:50%;transform:translateX(-50%);height:2.64em;padding:0 1.55em;border-radius:1.32em;
   background:#ffd23f;color:#2a1300;font-weight:900;font-size:22px;white-space:nowrap}
 #again:focus{box-shadow:0 0 0 4px #fff}
+/* ---- the code on the wall: a phone that scans it becomes the controller ---- */
+#qr{position:absolute;display:none;margin:0;text-align:center;color:#f0cf7a;line-height:1.25}
+#qr canvas{display:block;width:100%;box-sizing:border-box;border:.42em solid #b98a34;border-top-color:#e2b85c;border-left-color:#cfa047;border-radius:.2em;box-shadow:0 .5em 1.1em rgba(0,0,0,.6),0 0 3em rgba(255,226,150,.28)}
+#qr b{display:block;margin-top:.55em;font-size:1.22em;font-weight:900}
+#qr span{display:block;color:#d9cfae}
+#qr.on canvas{border-color:#3ddc84}
+#qr.on b{color:#7df0ac}
+/* ---- the phone as a controller ---- */
+#remote{position:absolute;top:0;left:0;z-index:20;display:none;flex-direction:column;box-sizing:border-box;overflow:hidden;padding:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-weight:900;color:#f0cf7a;background:#12352d;background:radial-gradient(circle at 50% 30%,#235c4f,#0b2521 78%)}
+.phone body>*{display:none}
+.phone #remote{display:flex}
+#remote header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:.5em .7em}
+#remote .bk{min-width:44px;height:2.75em;min-height:44px;padding:0 1.1em;border-radius:1.4em;background:rgba(0,0,0,.38);color:#fff}
+#remote .who{padding:.12em .7em .18em;border-radius:.4em;color:#10062c;font-size:1.1em}
+#remote .dot{width:.8em;height:.8em;margin:0 .5em;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 .2em rgba(0,0,0,.28)}
+#remote .bx{flex:1 1 auto;min-height:0;position:relative;display:flex}
+#remote .bx.menu{flex-direction:column;justify-content:center;padding:0 .8em .9em;transition:opacity .12s}
+#remote .bx.sent{opacity:.55;pointer-events:none}
+#remote h2{margin:0 0 .45em;text-align:center;font-size:1.75em;line-height:1.12}
+#remote .what{margin:-.1em 0 .7em;text-align:center;font-size:1.3em}
+#remote .grid{display:flex;flex-wrap:wrap;justify-content:center;margin:0 -.3em}
+#remote .door{position:static;margin:.3em .22em;border:.36em solid #8a5a33;border-bottom:0;border-radius:.2em .2em 0 0;box-shadow:0 .25em 0 #f0cf7a}
+#remote .door canvas{display:block}
+#remote .door:active{filter:brightness(1.35)}
+#remote .node,#remote .num,#remote .alts button{box-sizing:border-box;position:static;margin:.3em;padding:.2em .3em;border-radius:.9em;background:rgba(0,0,0,.3);color:#fff;line-height:1.15}
+#remote .node{flex:0 0 46%;height:4.3em;font-size:1.02em}
+#remote.wide .node{flex:0 0 17.5%}
+#remote.wide .n4 .node{flex:0 0 22%}
+#remote .n5 .node:last-child{flex-grow:0}
+#remote .node .ss{position:static;display:block;margin-top:.15em;font-size:1.12em;line-height:1}
+#remote .ss i{font-style:normal;color:rgba(255,255,255,.28)}
+#remote .ss .on{color:#ffd23f}
+#remote .shut{opacity:.5}
+#remote .num{flex:0 0 27%;height:3.1em;font-size:1.5em}
+#remote.wide .num{flex:0 0 16%;height:2.5em}
+#remote .main{box-sizing:border-box;display:block;width:100%;height:3.3em;min-height:3.3em;margin:.45em 0 0;font-size:1.32em;border-radius:1.2em;background:#ffd23f;color:#2a1300}
+#remote.wide .main{height:2.7em;min-height:2.7em}
+#remote .alts{display:flex;margin:.35em -.3em 0}
+#remote .alts button{flex:1 1 0;height:3.3em;min-height:44px}
+#remote.wide .alts button{height:2.8em}
+#remote button:disabled{opacity:.35}
+#remote .main:active,#remote .node:active,#remote .num:active,#remote .alts button:active{filter:brightness(1.3)}
+#remote[data-th=neon]{color:#fff;background:#0b0826;background:radial-gradient(circle at 50% 0,#4a1466,#0b0826 72%)}
+#remote[data-th=neon] h2{text-shadow:0 0 .5em #35e6ff}
+#remote[data-th=neon] .node,#remote[data-th=neon] .num,#remote[data-th=neon] .alts button{border:.13em solid rgba(53,230,255,.7);background:rgba(53,230,255,.11)}
+#remote[data-th=neon] .node.sel{border-color:#ff4fc0;background:rgba(255,47,168,.34);box-shadow:0 0 1em rgba(255,47,168,.7)}
+#remote[data-th=neon] .main{background:#ff2fa8;color:#fff;box-shadow:0 0 1em rgba(255,47,168,.75)}
+#remote[data-th=comic]{color:#1d1038;background:#ffd84d;background:radial-gradient(circle,#ffb52e 22%,rgba(0,0,0,0) 24%) 0 0/14px 14px,#ffd84d}
+#remote[data-th=comic] .node,#remote[data-th=comic] .num,#remote[data-th=comic] .alts button{border:.17em solid #1d1038;border-radius:0;background:#fff;color:#1d1038;box-shadow:.18em .2em 0 #1d1038}
+#remote[data-th=comic] .ss i{color:#d6d0e4}
+#remote[data-th=comic] .ss .on{color:#ff9d00}
+#remote[data-th=comic] .node.sel{background:#fff27a;border-color:#ff2d55;box-shadow:0 0 0 .12em #1d1038,.24em .28em 0 .08em #1d1038}
+#remote[data-th=comic] .main{border:.15em solid #1d1038;border-radius:0;background:#ff2d55;color:#fff;box-shadow:.18em .2em 0 #1d1038}
+#remote .tip{position:absolute;left:0;right:0;margin:0;text-align:center;pointer-events:none;transition:opacity .4s}
+#remote .race{flex-direction:column}
+#remote.wide .race{flex-direction:row;direction:ltr}
+#remote .road{flex:1 1 auto;position:relative;overflow:hidden;margin:0 .6em;border-radius:1.2em;background:#120c38;box-shadow:inset 0 0 0 .13em rgba(53,230,255,.45)}
+.road>svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.road path{fill:none;stroke-width:4;vector-effect:non-scaling-stroke}
+.road .w{fill:rgba(120,90,220,.20)}
+.road .c{stroke:#35e6ff}
+.road .k{stroke:#ff4fc0}
+.road .d{stroke:rgba(255,255,255,.4);stroke-dasharray:10 16}
+#remote .ship{position:absolute;left:50%;bottom:13%;width:6em;height:6em;margin-left:-3em;pointer-events:none}
+.ship path{fill:#fff;stroke:#35e6ff;stroke-width:2.500;stroke-linejoin:round}
+#remote .road .tip{top:14%;font-size:1.25em;text-shadow:0 0 .4em #000}
+#remote .boost{flex:none;position:relative;width:9.4em;height:9.4em;margin:.8em auto 1em;border-radius:50%;background:rgba(13,10,44,.9);color:#fff}
+#remote.wide .boost{align-self:center;width:10.4em;height:10.4em;margin:0 1.3em 0 .7em}
+.boost svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.boost circle{fill:none;stroke-width:4;stroke:rgba(255,255,255,.2)}
+.boost .r1{stroke:#35e6ff;stroke-dasharray:0 130}
+.boost path{fill:rgba(255,255,255,.4);transform:translateY(-3px)}
+.boost span{position:absolute;left:0;right:0;bottom:1.5em;font-size:1em}
+.boost.full{background:#ff2fa8;box-shadow:0 0 1.8em #ff2fa8;animation:tip .36s infinite alternate}
+.boost.full .r1,.boost.on .r1{stroke:#ffe03b}
+.boost.full path{fill:#fff}
+.boost.on path{fill:#ffe03b}
+#remote .fight,#remote .push{direction:ltr;padding:0 .35em .7em}
+#remote .hit{flex:1 1 0;position:relative;overflow:hidden;margin:0 .3em;padding:0;border:.27em solid #1d1038;border-radius:1.5em;color:#fff;box-shadow:inset 0 .5em 0 rgba(255,255,255,.35),inset 0 -.6em 0 rgba(0,0,0,.2);transition:opacity .15s,transform .06s}
+.hit i{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(255,210,63,.62);transition:height .2s}
+.hit svg{position:relative;display:block;width:5.2em;max-width:84%;margin:0 auto .3em;fill:#fff;stroke:#1d1038;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.hit span{position:relative;display:block;direction:rtl;text-shadow:0 0 .14em #1d1038,0 .05em .1em #1d1038,0 0 .3em rgba(29,16,56,.7);font-size:1.32em;line-height:1.1;pointer-events:none}
+.hit.held{transform:scale(.95);filter:brightness(1.15)}
+.hit.f-z{opacity:.4}
+.hit.f-c{opacity:.55}
+.hit.f-t{animation:tip2 .32s infinite alternate}
+#remote .hit.f-g span{text-shadow:none}
+#remote .hit.f-g{background:#ffb800!important;color:#1d1038;animation:tip2 .3s infinite alternate}
+.hit.f-s{background:#8b3dff!important;animation:shake .16s infinite alternate}
+.hit.big svg{width:9em}
+.hit.big span{font-size:2.2em}
+@keyframes tip2{to{box-shadow:inset 0 .5em 0 rgba(255,255,255,.35),inset 0 0 0 .5em #fff}}
+@keyframes shake{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#remote .wall{flex:1 1 auto;position:relative;overflow:hidden;margin:0 .6em .7em;border-radius:1.2em;background:#4a3a30;background:linear-gradient(rgba(0,0,0,.42) 3px,rgba(0,0,0,0) 3px) 0 0/100% 46px,linear-gradient(90deg,rgba(0,0,0,.42) 3px,rgba(0,0,0,0) 3px) 0 0/92px 46px,#6a5243}
+#remote .wall .tip{top:42%;font-size:1.25em;color:#fff;text-shadow:0 0 .4em #000}
+.rip{position:absolute;width:5em;height:5em;margin:-2.5em 0 0 -2.5em;border:.25em solid #ffe9a8;border-radius:50%;pointer-events:none;animation:rip .55s forwards}
+@keyframes rip{from{transform:scale(.2)}to{transform:scale(1.5);opacity:0}}
+#remote .off{display:none;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;padding:1.5em;text-align:center}
+#remote.lost header,#remote.lost .bx{display:none}
+#remote.lost .off{display:flex}
+#remote .off p{margin:1.2em 0;font-size:1.45em;line-height:1.35}
+#remote .off button{height:3em;min-height:44px;padding:0 1.4em;border-radius:1.5em;background:rgba(255,255,255,.16);color:#fff}
+#remote .spin{width:3.4em;height:3.4em;border-radius:50%;border:.4em solid rgba(240,207,122,.25);border-top-color:#f0cf7a;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -252,6 +356,7 @@ button:focus{outline:none}
   <button class="door" data-s="d3" aria-label="דלת 3"><span class="lit"></span><canvas class="leaf"></canvas></button>
   <canvas id="hallfx"></canvas>
   <button id="full">מסך מלא</button>
+  <figure id="qr"><canvas></canvas><b></b><span></span></figure>
 </main>
 <p id="hint" role="status"></p>
 <div id="ui"><div id="prog"><i></i><b></b></div><div id="rear"></div><div id="meter"></div><button id="nitro" aria-label="טורבו"><svg viewBox="0 0 48 48"><circle class="r0" cx="24" cy="24" r="20"/><circle class="r1" cx="24" cy="24" r="20" transform="rotate(-90 24 24)"/><path d="M24 11c1.300 5.300 8 7.600 8 15a8 8 0 0 1-16 0c0-3 1.300-4.900 2.800-6.200.4 2 1.300 3 2.600 3.500C20.800 18.500 21.800 14.600 24 11z"/></svg></button><div id="goals"></div><p id="toast" role="status"></p><section id="map"></section><div id="res" role="status"></div></div>
@@ -261,6 +366,7 @@ button:focus{outline:none}
 <button id="again"></button>
 <button id="back">חזרה לדלתות</button>
 <div id="flood"></div>
+<section id="remote"><header><button class="bk"></button><span class="who"></span><i class="dot"></i></header><div class="bx"></div><div class="off"><b class="spin"></b><p role="status"></p><button>לשחק בלי טלוויזיה</button></div></section>
 <script>
 'use strict';
 /* ============================== shared ============================== */
@@ -395,7 +501,7 @@ function resize(){W=Math.max(1,innerWidth); H=Math.max(1,innerHeight); $('ui').s
 let tPrev=0;
 function frame(now){
   requestAnimationFrame(frame); const dt=Math.min(.05,Math.max(.001,(now-tPrev)/1000)); tPrev=now; if(document.hidden) return;
-  T+=dt; if(cur&&cur.frame) cur.frame(dt); steps();
+  T+=dt; if(cur&&cur.frame) cur.frame(dt); steps(); Phones.tick();
 }
 function ptr(kind,e){
   if(!cur||busy||(e.target.closest&&e.target.closest('button'))) return;
@@ -601,14 +707,16 @@ const Hall=(()=>{
   }
   function size(){
     const port=H>W; dw=Math.min(W*.268,H*(port?.24:.285)); dh=dw*2.05; fy=H*(port?.67:.87);
-    const sp=Math.min(dw*(port?1.2:1.42),W*.318); cx=[W/2+sp,W/2,W/2-sp];
+    let sp=Math.min(dw*(port?1.2:1.42),W*.318),q=0,mid=W/2; if(Phones.on()&&!port){sp=Math.min(sp,W*.26); q=Math.min(H*.4,W*.95-sp*2-dw*1.37); if(q<110) q=0; else mid=(W-q-dw*.19)/2;} cx=[mid+sp,mid,mid-sp];      // q: the picture with the code for phones hangs beside the doors
     fx.width=W; fx.height=H; paint();
     btn.forEach((b,i)=>{const s=b.style; s.width=dw+'px'; s.height=dh+'px'; s.left=(cx[i]-dw/2)+'px'; s.top=(fy-dh)+'px'; b.className='door'; b.querySelector('.lit').style.background=LIT[i];
       const l=b.querySelector('.leaf'),r=DPR(); l.width=dw*r; l.height=dh*r; const c=l.getContext('2d'); c.scale(r,r); LEAF[i](c,dw,dh,seeded(5+i*9));});
     const t=$('title').style,u=$('sub').style,top=fy-dh,low=port&&top<H*.085+W*.42;   // low: a short window, the small text moves down to the carpet
     t.fontSize=Math.round(low?Math.min(W*.145,top*.42):port?W*.145:H*.115)+'px'; t.top=Math.round(low?top*.13:H*(port?.085:.045))+'px';
-    u.fontSize=Math.round(clamp(port?W*.05:H*.045,13,44))+'px'; u.top=Math.round(H*(low?.84:port?.18:.918))+'px'; $('sub').innerHTML='לבחור דלת ולגעת בה.'+(port?'<br>עדיף עם קול, ועם הטלפון לרוחב.':' עדיף עם קול.');
+    u.fontSize=Math.round(clamp(port?W*.05:H*.045,13,44))+'px'; u.top=Math.round(H*(low?.84:port?.18:.918))+'px'; t.right=u.right=Math.round(W-mid*2)+'px'; Phones.place(cx[0]+dw*.78+q/2,fy-dh*.9,q); sub();
   }
+  function sub(){$('sub').innerHTML=Phones.says()||'לבחור דלת ולגעת בה.'+(H>W?'<br>עדיף עם קול, ועם הטלפון לרוחב.':' עדיף עם קול.');}
+  function leaf(i,l,w,h){const r=DPR(),c=l.getContext('2d'); l.width=w*r; l.height=h*r; l.style.width=w+'px'; l.style.height=h+'px'; c.scale(r,r); LEAF[i](c,w,h,seeded(5+i*9));}
   function glow(c,x,y,rad,col,a){const g=c.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,col); g.addColorStop(1,'rgba(0,0,0,0)'); c.globalAlpha=a; c.fillStyle=g; c.fillRect(x-rad,y-rad,rad*2,rad*2);}
   function frame(dt){
     const c=fx.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.clearRect(0,0,W,H);
@@ -633,7 +741,7 @@ const Hall=(()=>{
     setTimeout(()=>{show(btn[i].dataset.s); flood('',0,i?700:1100); busy=false;},900);
   }
   btn.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
-  return {start(){size(); feathers=[]; thumpAt=T+1.6;},size,frame,feather,
+  return {start(){Phones.start(); size(); feathers=[]; thumpAt=T+1.6;},size,frame,feather,sub,leaf,
     key(e,on){if(!on) return; if(e.key==='ArrowUp'&&$('full').style.display==='block'){$('full').focus(); return;} if(e.key==='ArrowDown'&&document.activeElement===$('full')){btn[1].focus(); return;} const d={ArrowRight:-1,ArrowLeft:1}[e.key]; if(!d) return; const i=btn.indexOf(document.activeElement); btn[i<0?1:clamp(i+d,0,2)].focus();}};
 })();
 
@@ -989,7 +1097,7 @@ void main(){
       d.l-=dt; d.vy-=d.g*dt; d.vx*=Math.exp(-1.6*dt); d.vy*=Math.exp(-.9*dt); d.s+=dt*.012; v.push(d.x,d.y,d.s,d.a*clamp(d.l*1.2,0,1)); return d.l>0;});
     if(v.length){const D=P.dust; gl.useProgram(D.p); light(D); gl.uniform1f(D.u.uAsp,asp); gl.uniform1f(D.u.uPx,c.height); gl.uniform1f(D.u.uAmb,S.amb); gl.bindBuffer(gl.ARRAY_BUFFER,P.dBuf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(D.a.aP); gl.vertexAttribPointer(D.a.aP,4,gl.FLOAT,false,0,0); gl.drawArrays(gl.POINTS,0,v.length/4); gl.disableVertexAttribArray(D.a.aP);}
   }
-  return {canvas:'gl',start(){phase=null; init(); size(); reset(); Snd.noise({f:170,d:6,a:2,v:.05});},size,frame,down,move,up(){S.dn=false;},stop(){ev=[];phase=null;},
+  return {canvas:'gl',phone:()=>({m:'touch'}),start(){phase=null; init(); size(); reset(); Snd.noise({f:170,d:6,a:2,v:.05});},size,frame,down,move,up(){S.dn=false;},stop(){ev=[];phase=null;},
     key(e,on){if(on&&!e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){Snd.unlock();down(W*.5,H*.5);S.dn=false;}},
 };
 })();
@@ -1332,7 +1440,7 @@ void main(){CUT vec2 u=vU;float r=length(u),k=vK.x,s=vK.z,t=length(vP-uCam);vec3
       gear:Stage.gear(),paint:paint(Stage.tint()),en:0,tb:0,tk:0,rt:9,arm:Stage.gear()>1,smash:0,eq:-1,ec:'',
       combo:0,best:0,top:0,shake:0,glow:0,hit:0,parts:[],trail:[],sec:'',cy:20,wsp:0,open:0,beatT:0,ptr:0,keys:0,hudT:0,endT:0,ev:[],lean:0,fovk:0,pull:0};
     if(mode==='run'&&S.gear>3) S.en=1; items.forEach(i=>{i.got=false; i.pl=undefined;}); while(S.ptr<items.length&&items[S.ptr].s<S.s) S.ptr++; UI.again(''); UI.hint(''); $('card').style.display='none'; $('orb').textContent='0'; panels(mode==='run');
-    if(mode==='run'){later(.9,()=>UI.hint(k||Save.get('d2')[0]?C.call:'לזוז ימינה ושמאלה',.27)); if(!k&&!Save.get('d2')[0]) later(3.4,()=>UI.hint(C.call,.27)); later(5.8,()=>UI.hint(''));}
+    if(mode==='run'){later(.9,()=>UI.hint(k||Save.get('d2')[0]?C.call:Phones.count()?'להחליק ימינה ושמאלה על הטלפון':'לזוז ימינה ושמאלה',.27)); if(!k&&!Save.get('d2')[0]) later(3.4,()=>UI.hint(C.call,.27)); later(5.8,()=>UI.hint(''));}
   }
   function panels(on){                                         // the instruments of this stage
     const C=S.C; $('hud').style.display=$('prog').style.display=$('nitro').style.display=on?'block':'none'; $('meter').style.display=on&&C.step?'block':'none'; $('rear').style.display=on&&C.whale?'block':'none'; $('prog').lastChild.style.display=C.whale||C.rival?'block':'none'; $('meter').innerHTML=''; $('meter').className=''; if(on) size();
@@ -1503,6 +1611,7 @@ void main(){CUT vec2 u=vU;float r=length(u),k=vK.x,s=vK.z,t=length(vP-uCam);vec3
     if(into) for(let i=0;i<9;i++) Snd.tone({f:rnd(260,700),f2:rnd(800,1500),d:.10,v:.09,t:.3+i*.13+rnd(0,.08),wet:.5});
   }
   const steer=x=>{const m=W<H?.42:.34; S.tx=clamp((x/W-.5)/m,-1,1)*HW;}; let fid=null;                 // fid: the finger that steers. A second finger, or a click of a mouse or a TV remote, starts the turbo
+  let grab={g:'',b:0}; function aim(g,d){if(!S) return; if(grab.g!==g) grab={g,b:S.tx/HW}; let v=grab.b+d; if(v<-1||v>1){v=clamp(v,-1,1); grab.b=v-d;} S.tx=v*HW;}        // a finger on a phone: d is how far it slid since it touched, g is new for each touch
   let MR={x:0,y:0,w:1,h:1};                                     // where the mirror stands on the screen
   function size(){
     GL.fit(1.35e6); const up=W<H,r=$('rear').style,w=Math.round(up?W*.52:Math.min(W*.28,H*.62)),h=Math.round(w*.46),fs=parseFloat(getComputedStyle($('ui')).fontSize),y=Math.round(up?fs*5.6:12); MR={x:Math.round((W-w)/2),y,w,h}; r.left=MR.x+'px'; r.top=y+'px'; r.width=w+'px'; r.height=h+'px';
@@ -1511,7 +1620,7 @@ void main(){CUT vec2 u=vU;float r=length(u),k=vK.x,s=vK.z,t=length(vP-uCam);vec3
   return {canvas:'gl',start(){init(); size(); Stage.open(CFG);},size,frame,
     stop(){if(eng) eng.stop(); mus=eng=null; if(S) S.ev=[]; S=null; fid=null; ['meter','rear','prog','nitro'].forEach(k=>{$(k).style.display='none';}); flood('',0,200);},
     down(x,y,id,type){if(!S) return; if(type==='mouse'){steer(x); turbo();} else if(fid===null){fid=id; steer(x);} else turbo();}, move(x,y,id,type){if(!S) return; if(type!=='mouse'){if(fid===null) fid=id; if(id!==fid) return;} steer(x);}, up(x,y,id){if(id===fid) fid=null;},
-    key(e,on){if(!S) return; const k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(k){Snd.unlock(); S.keys=on?k:(S.keys===k?0:S.keys);} else if(on&&!e.repeat&&/^(Enter| |ArrowUp)$/.test(e.key)) turbo();},turbo,
+    key(e,on){if(!S) return; const k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(k){Snd.unlock(); S.keys=on?k:(S.keys===k?0:S.keys);} else if(on&&!e.repeat&&/^(Enter| |ArrowUp)$/.test(e.key)) turbo();},turbo,aim,phone:()=>S&&{m:'race',e:Math.floor(clamp(S.en,0,1)*8),on:S.tb>0?1:0},
 };
 })();
 /* ============================== door 3: Poultry ============================== */
@@ -1632,6 +1741,7 @@ Scenes.d3=(()=>{
   }
   function placePads(){if(!pads) return; Object.keys(pads).forEach(k=>{const fin=S&&S.mode==='finish'&&k==='punch',p=slot(S&&!fin?S.map.indexOf(k):1),b=pads[k].style; if(fin){p.s*=1.25;p.x=W*.5;p.y=H-p.s*.5-30;} b.width=b.height=Math.round(p.s)+'px'; b.left=Math.round(p.x-p.s/2)+'px'; b.top=Math.round(p.y-p.s/2)+'px'; b.fontSize=Math.round(p.s*.185)+'px'; const v=pads[k].firstChild.style; v.width=v.height=Math.round(p.s*.46)+'px'; pads[k].setAttribute('data-k',fin?'':'lur'[S?S.map.indexOf(k):0]);});}
   function padState(){const m=S?S.mode:'',f=m==='fight'||(m==='intro'&&S.t>2.7); Object.keys(pads).forEach(k=>{const show=f&&!S.cut||(m==='finish'&&k==='punch'&&S.t>.9),b=pads[k]; b.style.opacity=show?(k==='laser'&&S.R.cool>0&&S.stolen!==k?.55:1):0; b.style.visibility=show?'visible':'hidden'; b.classList.toggle('tip',show&&(S.tip===k||(m==='finish'&&k==='punch'&&!S.hold.punch)));}); if(S&&S.sup!==undefined){const b=pads.punch,q=m==='fight'?Math.round(S.sup*289):0; b.lastChild.style.display=m==='finish'?'none':'block'; if(b.sup!==q){b.sup=q; b.lastChild.lastChild.style.strokeDasharray=q+' 300'; b.classList.toggle('gold',q>288); b.children[1].textContent=q>288?'אגרוף-על!':ACT.punch[0];}}}
+  const phone=()=>S&&pads&&{m:S.mode==='finish'?'push':'fight',e:Math.floor(clamp(S.sup||0,0,1)*8),b:S.map.map(k=>{const p=pads[k],c=p.classList; return [k,S.stolen===k?'לשחרר!':p.children[1].textContent,(p.style.visibility==='hidden'?'z':'')+(S.stolen===k?'s':'')+(c.contains('gold')?'g':'')+(c.contains('tip')?'t':'')+(k==='laser'&&S.R.cool>0?'c':'')];})};    // what the buttons on a phone look like now
   function press(k,on){
     if(!S) return; if(S.stolen===k){if(on&&S.mode==='fight') tug(); return;} if(S.hold[k]===on) return; S.hold[k]=on; pads[k].classList.toggle('held',on); const R=S.R;
     if(S.mode==='finish'){if(k==='punch'&&on) S.pow=Math.min(1,S.pow+.10); return;} if(S.mode!=='fight') return;
@@ -2087,11 +2197,195 @@ Scenes.d3=(()=>{
   return {canvas:'c2',start(){S=null; mus=null; lit=PAL[0]; size(); buildPads(); padState(); Stage.open(CFG);},size,frame,stop(){S=null;mus=null;pads=null;const p=$('pads');p.innerHTML='';p.style.cssText='';$('hint').style.left='';},
     key(e,on){if(!S||e.repeat) return; const i={1:0,2:1,3:2,ArrowLeft:0,ArrowDown:1,ArrowUp:1,ArrowRight:2}[e.key]; if(i!==undefined){Snd.unlock(); if(on) press(S.mode==='finish'?'punch':S.map[i],true); else ['punch','shield','laser'].forEach(k=>press(k,false)); return;}
       if((e.key==='Enter'||e.key===' ')&&pads){const k=Object.keys(pads).find(n=>pads[n]===e.target)||(S.mode==='finish'?'punch':null); if(k) press(k,on);}},
+    phone,hit:press,act:ACT,
 };
+})();
+
+/* ============================== a phone as the remote ==============================
+   The TV shows a code. A phone that scans it opens this same page with the name of a room after the #, and turns into the controller.
+   The two talk through free public relays (MQTT 3.1.1 over a secure web socket): only names of buttons and presses pass, nothing personal.
+   Everything is locked with the code (AES-GCM), so a relay, or a stranger who listens there, sees only noise and cannot press for us.
+   All the relays are used side by side. The TV listens on each of them, and a phone stays with the one that answers fastest. */
+const Relay=(()=>{
+  const HOSTS=['broker.hivemq.com:8884','broker.emqx.io:8084','test.mosquitto.org:8081'],LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const utf=s=>new TextEncoder().encode(s), list=b=>[].slice.call(new Uint8Array(b)), str=s=>{const b=list(utf(s)); return [b.length>>8,b.length&255].concat(b);};
+  const name=n=>[].map.call(crypto.getRandomValues(new Uint8Array(n)),x=>LETTERS[x%62]).join('');
+  const lock=code=>crypto.subtle.digest('SHA-256',utf('three-doors '+code)).then(h=>crypto.subtle.importKey('raw',h.slice(16),'AES-GCM',false,['encrypt','decrypt']).then(key=>({key,at:'three-doors/'+list(h.slice(0,8)).map(x=>(x+256).toString(16).slice(1)).join('')+'/'})));
+  function link(host,safe,mine,got,up){                        // one relay. It opens again by itself
+    let ws=null,buf=[],wait=1000,timer=0,heard=0,fails=0,out=Promise.resolve(),inn=out; const other=mine==='tv'?'phone':'tv';                       // out, inn: one after the other, so the order stays
+    const me={ok:false,lag:1e4,at:0,wake(){if(!me.ok||performance.now()-heard>5000) again();},send(m){
+      if(!me.ok) return; const w=ws,iv=crypto.getRandomValues(new Uint8Array(12)); out=out.then(()=>crypto.subtle.encrypt({name:'AES-GCM',iv},safe.key,utf(JSON.stringify(m)))).then(b=>{if(w===ws&&me.ok) put(48,str(safe.at+other).concat(list(iv),list(b)));}).catch(()=>{});}};
+    const put=(type,b)=>{const n=[]; let l=b.length; do{n.push(l%128+(l>127?128:0)); l=Math.floor(l/128);}while(l); if(ws&&ws.readyState===1) ws.send(new Uint8Array([type].concat(n,b)));};
+    const again=()=>{const w=ws; ws=null; me.ok=false; if(w) w.close(); open();};
+    function open(){
+      clearTimeout(timer); buf=[]; let w=null; try{w=new WebSocket('wss://'+host+'/mqtt','mqtt');}catch(e){return;}           // not allowed here (a preview in a closed frame): the game goes on with the remote
+      ws=w; w.binaryType='arraybuffer'; heard=performance.now();
+      w.onopen=()=>{if(w===ws) put(16,str('MQTT').concat(4,2,0,60,str('doors'+name(12))));};
+      w.onmessage=e=>{if(w!==ws) return; heard=performance.now(); buf=buf.concat(list(e.data)); read();};
+      w.onclose=()=>{if(w!==ws) return; ws=null; const was=me.ok; me.ok=false; if(++fails<40) timer=setTimeout(open,wait); wait=Math.min(15000,wait*1.6); if(was) up();};
+    }
+    function read(){                                           // messages can arrive joined, or cut in the middle
+      for(;;){
+        let i=1,l=0,k=1,b=128; while(b>127){if(i>=buf.length) return; b=buf[i++]; l+=(b&127)*k; k*=128;}
+        if(l>2e4){again(); return;} if(buf.length<i+l) return; const t=buf[0]>>4,p=buf.slice(i,i+l); buf=buf.slice(i+l);
+        if(t===2&&p[1]===0) put(130,[0,1].concat(str(safe.at+mine),0));                                                         // let in: ask for our messages
+        else if(t===9&&p[2]<128){me.ok=true; fails=0; wait=1000; up();}
+        else if(t===3){const b=new Uint8Array(p.slice(2+p[0]*256+p[1])); inn=inn.then(()=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},safe.key,b.slice(12))).then(d=>JSON.parse(new TextDecoder().decode(d)),()=>null).then(m=>{if(m&&typeof m==='object') got(m,me);}).catch(e=>console.error(e));}      // null: not locked with our code
+      }
+    }
+    setInterval(()=>{if(!me.ok) return; if(performance.now()-heard>40000) again(); else put(192,[]);},15000); open(); return me;
+  }
+  function all(code,mine,got,up){const L=[],wake=()=>{if(!document.hidden) L.forEach(r=>r.wake());}; Promise.resolve().then(()=>lock(code)).then(safe=>HOSTS.forEach(h=>L.push(link(h,safe,mine,got,up)))).catch(()=>{/* no locks in this browser: no phones */}); document.addEventListener('visibilitychange',wake); addEventListener('online',wake); return L;}
+  return {all,name};
+})();
+
+function qr(text){                                             // a QR code (level L, up to 106 letters) as rows of 0 and 1, or null when the text is too long
+  const DATA=[0,19,34,55,80,108],ECC=[0,7,10,15,20,26],b=[].slice.call(new TextEncoder().encode(text)); let v=1; while(v<6&&b.length+2>DATA[v]) v++; if(v>5) return null;
+  const n=17+4*v,bits=[],put=(x,l)=>{for(let i=l-1;i>=0;i--) bits.push(x>>i&1);}; put(4,4); put(b.length,8); b.forEach(x=>put(x,8)); put(0,Math.min(4,DATA[v]*8-bits.length)); while(bits.length%8) bits.push(0);
+  const cw=[]; for(let i=0;i<bits.length;i+=8) cw.push(parseInt(bits.slice(i,i+8).join(''),2)); for(let p=236;cw.length<DATA[v];p=253-p) cw.push(p);                       // 236 and 17 in turns fill the rest
+  const mul=(x,y)=>{let z=0; for(let i=7;i>=0;i--) z=(z<<1)^((z>>7)*285)^((y>>i&1)*x); return z;}, g=new Array(ECC[v]).fill(0); g[ECC[v]-1]=1;
+  for(let i=0,r=1;i<ECC[v];i++,r=mul(r,2)) for(let j=0;j<g.length;j++) g[j]=mul(g[j],r)^(j+1<g.length?g[j+1]:0);
+  const rest=g.map(()=>0); cw.forEach(x=>{const f=x^rest.shift(); rest.push(0); g.forEach((c,i)=>{rest[i]^=mul(c,f);});}); const all=cw.concat(rest);
+  const grid=()=>Array.from({length:n},()=>new Array(n).fill(0)),M=grid(),FIX=grid(),set=(x,y,d)=>{if(x>=0&&y>=0&&x<n&&y<n){M[y][x]=d?1:0; FIX[y][x]=1;}};
+  for(let i=0;i<n;i++){set(6,i,i%2===0); set(i,6,i%2===0);}
+  const ring=(cx,cy,r,no)=>{for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++) set(cx+x,cy+y,no.indexOf(Math.max(Math.abs(x),Math.abs(y)))<0);}; ring(3,3,4,[2,4]); ring(n-4,3,4,[2,4]); ring(3,n-4,4,[2,4]); if(v>1) ring(n-7,n-7,2,[1]);
+  const format=m=>{let r=8|m; for(let i=0;i<10;i++) r=(r<<1)^((r>>9)*1335); const f=((8|m)<<10|r)^21522,at=i=>f>>i&1; for(let i=0;i<6;i++) set(8,i,at(i)); set(8,7,at(6)); set(8,8,at(7)); set(7,8,at(8)); for(let i=9;i<15;i++) set(14-i,8,at(i)); for(let i=0;i<8;i++) set(n-1-i,8,at(i)); for(let i=8;i<15;i++) set(8,n-15+i,at(i)); set(8,n-8,1);};
+  format(0); let k=0; for(let right=n-1;right>0;right-=2){if(right===6) right=5; for(let q=0;q<n;q++) for(let j=0;j<2;j++){const x=right-j,y=(right+1&2)?q:n-1-q; if(!FIX[y][x]&&k<all.length*8){M[y][x]=all[k>>3]>>(7-(k&7))&1; k++;}}}
+  const MASK=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+  const flip=m=>{for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(!FIX[y][x]&&!MASK[m](x,y)) M[y][x]^=1;};
+  const bad=()=>{let s=0,dark=0; const line=a=>{const t=a.join(''); (t.match(/0{5,}|1{5,}/g)||[]).forEach(r=>{s+=r.length-2;}); for(let i=0;i<=n-11;i++){const w=t.substr(i,11); if(w==='10111010000'||w==='00001011101') s+=40;}}; for(let y=0;y<n;y++){line(M[y]); line(M.map(r=>r[y])); for(let x=0;x<n;x++){dark+=M[y][x]; if(x&&y&&M[y][x]===M[y-1][x]&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x-1]) s+=3;}} return s+Math.floor(Math.abs(dark/n/n-.5)*20)*10;};
+  let top=0,low=1e9; for(let m=0;m<8;m++){format(m); flip(m); const s=bad(); if(s<low){low=s; top=m;} flip(m);} format(top); flip(top); return M;
+}
+
+/* ---- the side of the TV: shows the code, tells the phones which buttons to show, and presses for them ---- */
+const Phones=(()=>{
+  const seen={},held={},F=$('qr'); let room='',nets=[],code=null,drawn=null,view={},els=[],rev=Math.floor(Date.now()/100)%1e9,sig='',last=0,count=0,born=0,big=0,sound=0;   // rev: the number of the view. sound: 1 while it is not known if sound is allowed, 2 when it needs a press on this screen
+  function start(){                                            // only for a screen that stands at a distance
+    if(code||!/^http/.test(location.protocol)||W<=H||(W<1000&&'ontouchstart' in window&&!/TV|Web0S/i.test(navigator.userAgent))) return;
+    try{room=localStorage.getItem('three-doors-tv')||'';}catch(e){/* no storage here: a new code every time */}
+    if(!/^\w{11}$/.test(room)){room=Relay.name(11); try{localStorage.setItem('three-doors-tv',room);}catch(e){/* same */}}
+    code=qr(location.href.split(/[?#]/)[0]+'#'+room); if(!code) return; born=performance.now(); nets=Relay.all(room,'tv',hear,label); setTimeout(label,12500);
+  }
+  function draw(ok){                                           // the code, or an empty picture as long as there is no connection
+    if(drawn===ok) return; drawn=ok; const c=F.querySelector('canvas'),x=c.getContext('2d'),n=code.length+8; c.width=c.height=n*10; x.fillStyle=ok?'#fff':'#0e2f28'; x.fillRect(0,0,n*10,n*10); x.fillStyle='#000'; if(ok) code.forEach((r,j)=>r.forEach((d,i)=>{if(d) x.fillRect(i*10+40,j*10+40,10,10);}));
+  }
+  const ready=()=>nets.some(n=>n.ok), chime=()=>[659,988].forEach((f,i)=>Snd.tone({f,d:.16,type:'triangle',v:.16,t:i*.09,wet:.4}));
+  function place(x,y,w){big=w; const s=F.style; s.left=Math.round(x-w/2)+'px'; s.top=Math.round(y)+'px'; s.width=Math.round(w)+'px'; s.fontSize=(w*.078).toFixed(1)+'px'; label();}
+  function label(){                                            // the picture with the code on the wall of the hall
+    if(!code) return; const ok=ready(),late=performance.now()-born>12000; draw(ok); F.style.display=big?'block':'none'; F.className=count?'on':'';
+    F.querySelector('b').textContent=!ok?(late?'אין כרגע חיבור לטלפון':'רגע, מתחבר…'):count===1?'טלפון אחד מחובר':count?count+' טלפונים מחוברים':'משחקים עם הטלפון'; F.querySelector('span').textContent=!ok?(late?'אפשר לשחק עם השלט':''):count?'אפשר לצרף עוד טלפון':'לפתוח מצלמה ולכוון לקוד'; if(cur===Hall) Hall.sub();
+  }
+  const says=()=>!code||!big||!ready()?'':(count?'הטלפון מחובר. לבחור בו דלת.':'לסרוק את הקוד, והטלפון יהפוך לשלט.')+(count&&sound===2?' כדי לשמוע קול, ללחוץ OK בשלט.':'');
+  function voice(){                                            // a press on a phone does not count as a touch of this screen: some browsers keep the sound off until there is one
+    if(sound||Snd.ac()) return; sound=1; const C=window.AudioContext||window.webkitAudioContext; let a; try{a=new C();}catch(e){return;}
+    setTimeout(()=>{if(a.state==='running'){Snd.unlock(); sound=3; chime();} else if(!Snd.ac()){sound=2; const go=()=>{removeEventListener('keydown',go,true); removeEventListener('pointerup',go,true); sound=3; Snd.unlock(); label();}; addEventListener('keydown',go,true); addEventListener('pointerup',go,true); label();} a.close();},400);
+  }
+
+  function hear(m,net){                                        // anything can arrive here, so everything is checked
+    const id=m.i,now=performance.now(); if(!/^\w{6}$/.test(id)||document.hidden) return; let p=seen[id]; if(!p){if(Object.keys(seen).length>11) return; p=seen[id]={n:0}; p.t=now; voice(); tick(true);} p.t=now;
+    if(m.t!==undefined){net.send({to:id,t:m.t,v:rev,s:m.v===rev?undefined:view}); if(m.q>=p.n&&Array.isArray(m.h)) free(id,m.h);}                      // free: a "let go" that got lost on the way
+    if(!(m.n>p.n)) return; p.n=m.n; if(busy||!cur) return; byKeys(false);
+    if(m.k!==undefined){tick(true); if(m.k===-1?!m.b||m.b!==view.back:m.v!==rev) return; const e=m.k===-1?$('back'):els[m.k]; if(e&&!e.disabled) e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}));}
+    else if(m.x!==undefined){if(cur.aim) cur.aim(id+m.g,clamp(+m.x||0,-9,9));}
+    else if(m.d||m.u) hold(id,m.d||m.u,!!m.d);
+    else if(Array.isArray(m.p)&&cur===Scenes.d1){const x=clamp(+m.p[1]||0,0,1)*W,y=clamp(+m.p[2]||0,0,1)*H; if(m.p[0]===0) cur.down(x,y); else if(m.p[0]===1) cur.move(x,y); else cur.up();}
+  }
+  function hold(id,k,on){                                      // several phones can hold the same button
+    if(k==='turbo'){if(on&&cur.turbo) cur.turbo(); return;} if(!/^(punch|shield|laser)$/.test(k)) return; const h=held[k]||(held[k]={}),was=Object.keys(h).length,hit=o=>{if(cur&&cur.hit) cur.hit(k,o);};
+    if(on){h[id]=1; if(was&&k!=='laser') hit(false); hit(true);} else if(h[id]){delete h[id]; if(was<2) hit(false);}
+  }
+  function free(id,but){Object.keys(held).forEach(k=>{if(held[k][id]&&but.indexOf(k)<0) hold(id,k,false);});}
+  function look(){                                             // what the phones show now: the controls of a game, or the same buttons as on this screen
+    const b=[],R=$('res'),M=$('map'),A=$('again'),B=$('back'),hue=document.querySelector('#goals .hue'),on=e=>e.style.display==='block',txt=e=>e?e.textContent.trim():'',all=(r,q)=>[].slice.call(r.querySelectorAll(q));
+    const v={th:cur===Hall?'hall':cur===Scenes.d2?'neon':cur===Scenes.d3?'comic':'wall',back:on(B)?txt(B):''},add=(e,kind,text,more)=>{els.push(e); b.push([text,kind].concat(more||[]));}; els=[];
+    if(!on(R)&&!on(M)&&!on(A)&&cur&&cur.phone){const g=cur.phone(); if(g){if(hue&&on($('goals'))) v.who=[txt(hue),hue.style.backgroundColor]; return Object.assign(v,g);}}
+    if(cur===Hall){v.h='לבחור דלת'; all(document,'.door').forEach(e=>add(e,'door',e.getAttribute('aria-label')));}
+    else if(on(A)){v.h=txt($('card').querySelector('h2')); add(A,'main',txt(A));}
+    else if(on(R)){const nums=R.classList.contains('nums'); v.h=txt(R.querySelector(nums?'h3':'h2')); if(R.classList.contains('gift')) v.p=txt(R.querySelector('h3')); all(R,'button').forEach((e,i,l)=>add(e,nums&&i<l.length-1?'num':i?'alt':'main',txt(e)));}
+    else if(on(M)){v.h=txt(M.querySelector('.box h3')); all(M,'.node').forEach((e,i)=>{const t=txt(e.querySelector('.nm')),c=e.classList; add(e,'node',/^\d/.test(t)?t:(i+1)+'. '+t,[all(e,'.ss .on').length,c.contains('sel')?1:0,c.contains('shut')?1:0]);}); const g=M.querySelector('.go'); add(g,'main',txt(g),[g.disabled?1:0]); all(M,'.alt').forEach(e=>add(e,'alt',txt(e),[e.disabled?1:0]));}
+    v.b=b; return v;
+  }
+  function tick(now){                                          // ten times a second: who is still here, and did anything change
+    const t=performance.now(); if(!nets.length||(!now&&t-last<100)) return; last=t; let n=0;
+    Object.keys(seen).forEach(id=>{if(t-seen[id].t<7000){n++; return;} delete seen[id]; free(id,[]);});
+    if(n!==count){if(n>count) chime(); count=n; label();} if(!n||busy) return;
+    const v=look(),s=JSON.stringify(v); if(s===sig) return; sig=s; view=v; rev++; nets.forEach(r=>r.send({v:rev,s:view}));
+  }
+  return {start,place,tick,says,on:()=>!!code,count:()=>count};
+})();
+
+/* ---- the side of the phone: big buttons that can be pressed without looking, because the eyes are on the TV ---- */
+const Remote=(()=>{
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e;}, buzz=ms=>{try{if(navigator.vibrate) navigator.vibrate(ms);}catch(e){/* not on this phone */}};
+  const FLAME='<svg viewBox="0 0 48 48"><circle class="r0" cx="24" cy="24" r="20"/><circle class="r1" cx="24" cy="24" r="20" transform="rotate(-90 24 24)"/>'+$('nitro').querySelector('path').outerHTML+'</svg>';
+  const ROAD='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="w" d="M42 0h16l42 100H0z"/><path class="c" d="M42 0L0 100"/><path class="k" d="M58 0l42 100"/><path class="d" d="M50 2v96"/></svg>', SHIP='<svg viewBox="0 0 64 64"><path d="M32 4l7 30 21 12v7l-21-5-7 9-7-9-21 5v-7l21-12z"/></svg>';
+  let P,BK,WH,DOT,BX,MSG,ALONE,light=null,nets=[],best=null,me='',seq=0,rev=0,view=null,kind='',heard=-1e9,born=0,ui=null,wide=false,U=1,hush=0; const held={};
+  const put=m=>{const r=best&&best.ok?best:nets.find(n=>n.ok); if(r) r.send(Object.assign({i:me,n:++seq},m));}, beat=()=>{const m={i:me,t:Math.round(performance.now()),v:rev,q:seq,h:Object.keys(held)}; nets.forEach(n=>n.send(m));};
+  function start(room){
+    busy=true; document.documentElement.className='phone'; P=$('remote'); const q=s=>P.querySelector(s); BK=q('.bk'); WH=q('.who'); DOT=q('.dot'); BX=q('.bx'); MSG=q('.off p'); ALONE=q('.off button'); press(BK,goBack); press(ALONE,()=>{location.href=location.pathname;});
+    me=Relay.name(6); born=performance.now(); fit(); status(); nets=Relay.all(room,'phone',hear,()=>{beat();status();}); setInterval(beat,2000); setInterval(status,500);
+    addEventListener('resize',fit); addEventListener('blur',letGo); document.addEventListener('visibilitychange',()=>{letGo(); beat(); awake();}); addEventListener('click',awake); awake(); if(/Android/.test(navigator.userAgent)) guard();
+  }
+  function awake(){try{if(navigator.wakeLock&&!document.hidden&&(!light||light.released)) navigator.wakeLock.request('screen').then(l=>{light=l;}).catch(()=>{});}catch(e){/* the screen may go dark after a while */}}
+  function press(b,f){let own=false; b.addEventListener('pointerdown',()=>{own=true;}); b.onclick=e=>{const go=own||!e.detail; own=false; if(go) f();};}      // only a press that began on this button. A finger that was already down when the screen changed does not count
+  function quiet(ms){BX.classList.add('sent'); clearTimeout(hush); hush=setTimeout(()=>BX.classList.remove('sent'),ms);}
+  const goBack=()=>{buzz(12); put({k:-1,b:view.back});};
+  function guard(){                                            // Android: a swipe from the edge is the back key. It must not close the controller in the middle of a race
+    const at=()=>history.state&&history.state.r||0; let was=at(); addEventListener('pointerup',()=>{if(view&&view.back&&at()<3) try{history.pushState({r:at()+1},''); was=at();}catch(e){/* no history here */}});
+    addEventListener('popstate',()=>{const less=at()<was; was=at(); if(!less||!view) return; if(!view.back) history.back(); else if(kind==='menu') goBack();});
+  }
+  function fit(){const w=innerWidth,h=innerHeight,s=P.style; wide=w>h; U=Math.min(w,h)*.3; s.width=w+'px'; s.height=h+'px'; s.fontSize=clamp(Math.min(w,h)*.045,14,22).toFixed(1)+'px'; P.classList.toggle('wide',wide); if(view&&kind==='menu') ui(view);}
+  function hear(m,net){                                        // from the TV: an answer to this phone, or a new view for all of them
+    const now=performance.now(); if(m.to!==undefined){if(m.to!==me) return; const lag=Math.max(0,now-m.t); net.lag=net.lag>5e3?lag:lerp(net.lag,lag,.4); net.at=now; if(!best||!best.ok||now-best.at>4500||net.lag<best.lag*.7) best=net;}
+    const lost=now-heard>6000; heard=now; if(m.s&&(m.v>rev||(lost&&m.v!==rev))){rev=m.v; view=m.s; draw();} if(lost) status();
+  }
+  function status(){
+    const now=performance.now(),here=view&&now-heard<6000; P.classList.toggle('lost',!here); if(here){DOT.style.backgroundColor=!best||best.lag<160?'#3ddc84':best.lag<350?'#ffd23f':'#ff6a4d'; return;}
+    const late=now-Math.max(born,heard)>8000; letGo(); MSG.textContent=!late?'מתחבר לטלוויזיה…':nets.some(n=>n.ok)?'הטלוויזיה לא עונה. לבדוק שהמשחק פתוח בטלוויזיה.':'אין חיבור. לבדוק שיש אינטרנט בטלפון.'; ALONE.style.display=late?'block':'none';
+  }
+  function draw(){
+    const v=view,k=KIND[v.m]?v.m:'menu'; P.setAttribute('data-th',v.th); BK.textContent=v.back||''; BK.style.visibility=v.back?'visible':'hidden'; WH.textContent=v.who?v.who[0]:''; WH.style.backgroundColor=v.who?v.who[1]:'';
+    if(k!==kind){const game=kind&&kind!=='menu'; letGo(); kind=k; BX.className='bx '+k; BX.innerHTML=''; ui=KIND[k](); if(game) quiet(900);} ui(v);              // quiet: the last fast presses of a game must not press the menu too
+  }
+  function grip(b,k){                                          // a button that can be held
+    const off=()=>{if(held[k]!==off) return; delete held[k]; b.classList.remove('held'); put({u:k});};
+    b.onpointerdown=e=>{e.preventDefault(); try{b.setPointerCapture(e.pointerId);}catch(x){/* the finger is already gone */} if(held[k]) held[k](); held[k]=off; b.classList.add('held'); buzz(15); put({d:k});}; b.onpointerup=b.onpointercancel=b.onlostpointercapture=off; return b;
+  }
+  function letGo(){Object.keys(held).forEach(k=>held[k]());}
+  function drag(a,down,move,end){                              // one finger on a surface, 25 messages a second at most
+    let id=null,wait=0,last=null; const send=()=>{wait=0; if(!last) return; const e=last; last=null; move(e); wait=setTimeout(send,40);};
+    a.onpointerdown=e=>{e.preventDefault(); if(id!==null){down(e,true); return;} try{a.setPointerCapture(e.pointerId);}catch(x){/* same */} id=e.pointerId; last=null; down(e,false);};
+    a.onpointermove=e=>{if(e.pointerId!==id) return; last=e; if(!wait) send();}; a.onpointerup=a.onpointercancel=a.onlostpointercapture=e=>{if(e.pointerId!==id) return; id=null; if(last){move(last); last=null;} if(end) end();};
+  }
+  const KIND={
+    menu:()=>v=>{                                              // the same buttons as on the TV
+      BX.innerHTML=''; const g=el('div','grid'),a=el('div','alts'); let main=null; if(v.h) BX.appendChild(el('h2','',v.h)); if(v.p) BX.appendChild(el('p','what',v.p)); BX.appendChild(g);
+      v.b.forEach((b,i)=>{const k=b[1],q=el('button',k,k==='door'?undefined:b[0]); press(q,()=>{buzz(12); put({k:i,v:rev}); quiet(450);});
+        if(k==='door'){const w=Math.round(wide?Math.min(innerWidth*.17,innerHeight*.31):Math.min(innerWidth*.245,innerHeight*.24)),c=el('canvas'); q.setAttribute('aria-label',b[0]); Hall.leaf(i,c,w,Math.round(w*2.05)); q.appendChild(c); g.appendChild(q);}
+        else if(k==='node'){const s=el('span','ss'); for(let j=0;j<3;j++) s.appendChild(el('i',j<b[2]?'on':'','★')); if(!b[4]) q.appendChild(s); q.classList.toggle('sel',!!b[3]); q.classList.toggle('shut',!!b[4]); g.appendChild(q);}
+        else if(k==='num') g.appendChild(q); else {q.disabled=!!b[2]; if(k==='main') main=q; else a.appendChild(q);}});
+      g.className='grid n'+g.children.length; if(main) BX.appendChild(main); BX.appendChild(a);},
+    race(){                                                    // slide anywhere to steer. The flame, or a second finger, is the turbo
+      const r=el('div','road'),s=el('div','ship'),t=el('p','tip','להחליק ימינה ושמאלה'),b=el('button','boost'),turbo=()=>{buzz(25); put({d:'turbo'});}; let x0=0,g=0,base=0,pos=0; r.innerHTML=ROAD; s.innerHTML=SHIP; b.innerHTML=FLAME; b.appendChild(el('span','','טורבו')); r.appendChild(s); r.appendChild(t); BX.appendChild(r); BX.appendChild(b);
+      drag(r,(e,second)=>{if(second){turbo(); return;} x0=e.clientX; g++; base=pos;},e=>{const d=(e.clientX-x0)/U; let p=base+d; if(p<-1||p>1){p=clamp(p,-1,1); base=p-d;} pos=p; s.style.transform='translateX('+(p*U).toFixed(1)+'px) rotate('+(p*14).toFixed(1)+'deg)'; t.style.opacity=0; put({g,x:Math.round(d*1000)/1000});});
+      b.onpointerdown=e=>{e.preventDefault(); turbo();}; const ring=b.querySelector('.r1'); return v=>{ring.style.strokeDasharray=v.e*15.75+' 130'; b.classList.toggle('full',v.e>7); b.classList.toggle('on',!!v.on);};
+    },
+    fight(){                                                   // in the same order as on the TV, also when they get mixed up
+      const B={},A=Scenes.d3.act; Object.keys(A).forEach(k=>{const b=grip(el('button','hit '+k),k); b.style.backgroundColor=A[k][1]; b.innerHTML='<i></i><svg viewBox="0 0 24 24"><path d="'+A[k][2]+'"/></svg>'; b.appendChild(el('span','',A[k][0])); BX.appendChild(b); B[k]=b;});
+      return v=>{v.b.forEach((q,i)=>{const b=B[q[0]]; if(!b) return; b.style.order=i; b.lastChild.textContent=q[1]; 'zsgtc'.split('').forEach(f=>b.classList.toggle('f-'+f,String(q[2]).indexOf(f)>=0));}); B.punch.firstChild.style.height=v.e*12.5+'%';};
+    },
+    push(){const a=Scenes.d3.act.punch,b=grip(el('button','hit punch big'),'punch'); b.style.backgroundColor=a[1]; b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+a[2]+'"/></svg>'; b.appendChild(el('span','','להחזיק!')); BX.appendChild(b); return ()=>{};},
+    touch(){                                                   // door 1: a touch here is a touch at the same place on the TV
+      const w=el('div','wall'),t=el('p','tip','לגעת כאן, ולהסתכל על הטלוויזיה'); w.appendChild(t); BX.appendChild(w);
+      const at=(e,n)=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height; put({p:[n,Math.round(x*1000)/1000,Math.round(y*1000)/1000]}); if(n===0){const o=el('i','rip'); o.style.left=x*100+'%'; o.style.top=y*100+'%'; w.appendChild(o); setTimeout(()=>w.removeChild(o),600);}};
+      drag(w,(e,second)=>{if(second) return; buzz(15); t.style.opacity=0; at(e,0);},e=>at(e,1),()=>put({p:[2,0,0]})); return ()=>{};
+    }
+  };
+  return {start};
 })();
 /* ============================== start ============================== */
 $('nitro').onpointerdown=e=>{e.preventDefault(); Snd.unlock(); Scenes.d2.turbo();}; $('nitro').onclick=()=>Scenes.d2.turbo();
-resize(); show(null); requestAnimationFrame(frame);
+addEventListener('hashchange',()=>location.reload()); const code=/^#(\w{11})$/.exec(location.hash); if(code) Remote.start(code[1]); else {resize(); show(null); requestAnimationFrame(frame);}
 </script>
 </body>
 </html>
